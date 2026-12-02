@@ -1,13 +1,13 @@
-public class OfflineCourse extends Course {
-    // Theo sơ đồ của bạn 2 thuộc tính này đang để dấu '+' (public)
+public class KhoaHocOffline extends KhoaHoc {
+    // Theo sơ đồ lớp, 2 thuộc tính này để phạm vi public (+)
     public String phongHoc;
     public double phuPhiCSVC;
 
-    public OfflineCourse() {
+    public KhoaHocOffline() {
         super();
     }
 
-    public OfflineCourse(String maKhoaHoc, String tenKhoaHoc, int soTinChi, double hocPhi, String phongHoc, double phuPhiCSVC) {
+    public KhoaHocOffline(String maKhoaHoc, String tenKhoaHoc, int soTinChi, double hocPhi, String phongHoc, double phuPhiCSVC) {
         super(maKhoaHoc, tenKhoaHoc, soTinChi, hocPhi);
         this.phongHoc = phongHoc;
         this.phuPhiCSVC = phuPhiCSVC;

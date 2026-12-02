@@ -1,12 +1,12 @@
-public class OnlineCourse extends Course {
+public class KhoaHocOnline extends KhoaHoc {
     private String nenTangHoc;
     private double tyLeGiamGia;
 
-    public OnlineCourse() {
+    public KhoaHocOnline() {
         super();
     }
 
-    public OnlineCourse(String maKhoaHoc, String tenKhoaHoc, int soTinChi, double hocPhi, String nenTangHoc, double tyLeGiamGia) {
+    public KhoaHocOnline(String maKhoaHoc, String tenKhoaHoc, int soTinChi, double hocPhi, String nenTangHoc, double tyLeGiamGia) {
         super(maKhoaHoc, tenKhoaHoc, soTinChi, hocPhi);
         this.nenTangHoc = nenTangHoc;
         this.tyLeGiamGia = tyLeGiamGia;
@@ -20,7 +20,6 @@ public class OnlineCourse extends Course {
         this.nenTangHoc = nenTangHoc;
     }
 
-    // Lưu ý: Trong sơ đồ của bạn đang gõ nhầm nhẹ thành +getTyeGiamGia(), mình giữ đúng tên chuẩn là getTyLeGiamGia()
     public double getTyLeGiamGia() {
         return tyLeGiamGia;
     }
