@@ -63,8 +63,8 @@ public class MainConsole {
         System.out.println("8. Cập nhật tỷ lệ giảm giá (Online)");
         System.out.println("9. Đổi phòng học (Offline)");
         System.out.println("10. Tính tổng học phí toàn bộ khóa học");
-        System.out.println("11. Lưu danh sách ra file (.dat hoặc .txt)");
-        System.out.println("12. Tải danh sách từ file (.dat hoặc .txt)");
+        System.out.println("11. Lưu danh sách ra file (.txt)");
+        System.out.println("12. Tải danh sách từ file (.txt)");
         System.out.println("0. Thoát");
     }
 
@@ -74,7 +74,7 @@ public class MainConsole {
         int soTinChi = docSoNguyen("Số tín chỉ: ");
         double hocPhi = docSoThuc("Học phí gốc: ");
         String nenTang = docChuoi("Nền tảng học: ");
-        double giamGia = docSoThuc("Tỷ lệ giảm giá (0..1): ");
+        double giamGia = docSoThuc("Tỷ lệ giảm giá (0.1): ");
 
         management.themPhanTu(new KhoaHocOnline(ma, ten, soTinChi, hocPhi, nenTang, giamGia));
         System.out.println("Đã thêm khóa học Online!");
@@ -106,7 +106,7 @@ public class MainConsole {
 
     private void capNhatGiamGia() {
         String ma = docChuoi("Nhập mã khóa học Online: ");
-        double tyLeMoi = docSoThuc("Nhập tỷ lệ giảm giá mới (0..1): ");
+        double tyLeMoi = docSoThuc("Nhập tỷ lệ giảm giá mới (0.1): ");
         management.capNhatGiamGiaOnline(ma, tyLeMoi);
         System.out.printf("Đã cập nhật! Học phí mới: %.0f VNĐ\n", management.xemHocPhi(ma));
     }
@@ -119,13 +119,13 @@ public class MainConsole {
     }
 
     private void luuFile() throws IOException {
-        String path = docDuongDan("Đường dẫn file lưu", "data/khoahoc.dat");
+        String path = docDuongDan("Đường dẫn file lưu", "data/khoahoc.txt");
         management.save(path);
         System.out.println("Đã lưu danh sách ra file: " + path);
     }
 
     private void taiFile() throws IOException, ClassNotFoundException {
-        String path = docDuongDan("Đường dẫn file tải", "data/khoahoc.dat");
+        String path = docDuongDan("Đường dẫn file tải", "data/khoahoc.txt");
         management.load(path);
         System.out.printf("Đã tải %d khóa học từ file: %s\n", management.getDanhSach().size(), path);
     }
