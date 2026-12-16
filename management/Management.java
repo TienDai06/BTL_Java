@@ -174,7 +174,7 @@ public class Management implements IManagement {
 
         if (loai == 1) {
             String nenTang = docChuoi("Nền tảng học: ");
-            double tyLe = docSoThuc("Tỷ lệ giảm giá (0..1): ");
+            double tyLe = docSoThuc("Tỷ lệ giảm giá (0.1): ");
             return new KhoaHocOnline(ma, ten, soTinChi, hocPhi, nenTang, tyLe);
         }
         String phong = docChuoi("Phòng học: ");
