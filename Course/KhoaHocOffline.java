@@ -71,7 +71,7 @@ public class KhoaHocOffline extends KhoaHoc {
     public String toFileString() {
         kiemTraTrangThaiHopLe();
         return String.format(Locale.ROOT, "OFFLINE|%s|%s|%d|%.2f|%s|%.2f",
-                sanitizeField(getMaKhoaHoc()), sanitizeField(getTenKhoaHoc()),
-                getSoTinChi(), getHocPhi(), sanitizeField(phongHoc), phuPhiCSVC);
+                escapeField(getMaKhoaHoc()), escapeField(getTenKhoaHoc()),
+                getSoTinChi(), getHocPhi(), escapeField(phongHoc), phuPhiCSVC);
     }
 }

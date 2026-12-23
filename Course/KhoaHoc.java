@@ -1,6 +1,8 @@
 package Course;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class KhoaHoc implements IAction, Serializable {
@@ -35,8 +37,52 @@ public class KhoaHoc implements IAction, Serializable {
         return value;
     }
 
-    protected static String sanitizeField(String value) {
-        return value.replace("|", "/");
+    protected static String escapeField(String value) {
+        StringBuilder sb = new StringBuilder(value.length());
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            switch (c) {
+                case '\\' -> sb.append("\\\\");
+                case '|' -> sb.append("\\|");
+                case '\n' -> sb.append("\\n");
+                case '\r' -> sb.append("\\r");
+                default -> sb.append(c);
+            }
+        }
+        return sb.toString();
+    }
+
+    private static String[] splitEscapedFields(String line) {
+        List<String> fields = new ArrayList<>();
+        StringBuilder current = new StringBuilder();
+        boolean escaping = false;
+
+        for (int i = 0; i < line.length(); i++) {
+            char c = line.charAt(i);
+            if (escaping) {
+                switch (c) {
+                    case '\\' -> current.append('\\');
+                    case '|' -> current.append('|');
+                    case 'n' -> current.append('\n');
+                    case 'r' -> current.append('\r');
+                    default -> throw new IllegalArgumentException("Ký tự escape không hợp lệ: \\" + c);
+                }
+                escaping = false;
+            } else if (c == '\\') {
+                escaping = true;
+            } else if (c == '|') {
+                fields.add(current.toString());
+                current.setLength(0);
+            } else {
+                current.append(c);
+            }
+        }
+
+        if (escaping) {
+            throw new IllegalArgumentException("Dữ liệu kết thúc với dấu '\\' chưa hoàn chỉnh.");
+        }
+        fields.add(current.toString());
+        return fields.toArray(new String[0]);
     }
 
     protected void kiemTraTrangThaiHopLe() {
@@ -108,14 +154,14 @@ public class KhoaHoc implements IAction, Serializable {
     public String toFileString() {
         kiemTraTrangThaiHopLe();
         return String.format(Locale.ROOT, "KHOAHOC|%s|%s|%d|%.2f",
-                sanitizeField(maKhoaHoc), sanitizeField(tenKhoaHoc), soTinChi, hocPhi);
+                escapeField(maKhoaHoc), escapeField(tenKhoaHoc), soTinChi, hocPhi);
     }
 
     public static KhoaHoc fromFileString(String line) {
         if (line == null || line.trim().isEmpty()) {
             throw new IllegalArgumentException("Dòng dữ liệu trống.");
         }
-        String[] parts = line.split("\\|", -1);
+        String[] parts = splitEscapedFields(line);
         String loai = parts[0].trim().toUpperCase();
         try {
             return switch (loai) {

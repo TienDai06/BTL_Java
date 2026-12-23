@@ -76,7 +76,7 @@ public class KhoaHocOnline extends KhoaHoc {
     public String toFileString() {
         kiemTraTrangThaiHopLe();
         return String.format(Locale.ROOT, "ONLINE|%s|%s|%d|%.2f|%s|%.4f",
-                sanitizeField(getMaKhoaHoc()), sanitizeField(getTenKhoaHoc()),
-                getSoTinChi(), getHocPhi(), sanitizeField(nenTangHoc), tyLeGiamGia);
+                escapeField(getMaKhoaHoc()), escapeField(getTenKhoaHoc()),
+                getSoTinChi(), getHocPhi(), escapeField(nenTangHoc), tyLeGiamGia);
     }
 }

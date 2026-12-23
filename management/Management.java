@@ -5,7 +5,15 @@ import Course.KhoaHoc;
 import Course.KhoaHocOffline;
 import Course.KhoaHocOnline;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.ObjectInputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -74,21 +82,58 @@ public class Management implements IManagement {
 
     @Override
     public void save(String filePath) throws IOException {
-        IAction.save(filePath, danhSachKhoaHoc);
+        if (filePath == null || filePath.trim().isEmpty()) {
+            throw new IllegalArgumentException("Đường dẫn file không được để trống.");
+        }
+        File file = new File(filePath.trim());
+        if (file.getParentFile() != null) {
+            file.getParentFile().mkdirs();
+        }
+        new FileOutputStream(file, false).close();
+
+        for (KhoaHoc kh : danhSachKhoaHoc) {
+            IAction.save(filePath, kh);
+        }
     }
 
     @Override
     public void load(String filePath) throws IOException, ClassNotFoundException {
-        List<KhoaHoc> loaded = IAction.load(filePath);
-        List<KhoaHoc> validated = new ArrayList<>();
-        for (KhoaHoc kh : loaded) {
-            if (kh == null || timTrongList(validated, kh.getMaKhoaHoc()) != null) {
-                throw new IllegalArgumentException("Dữ liệu file không hợp lệ hoặc trùng mã.");
-            }
-            validated.add(kh);
+        if (filePath == null || filePath.trim().isEmpty()) {
+            throw new IllegalArgumentException("Đường dẫn file không được để trống.");
         }
+
+        File file = new File(filePath.trim());
+        if (!file.exists()) {
+            throw new FileNotFoundException("Không tìm thấy file: " + filePath);
+        }
+
+        List<KhoaHoc> validated = new ArrayList<>();
+        if (filePath.trim().toLowerCase().endsWith(".txt")) {
+            try (BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
+                KhoaHoc kh;
+                while ((kh = IAction.load(reader)) != null) {
+                    themVaoDanhSachTai(validated, kh);
+                }
+            }
+        } else if (file.length() > 0) {
+            try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
+                KhoaHoc kh;
+                while ((kh = IAction.load(ois)) != null) {
+                    themVaoDanhSachTai(validated, kh);
+                }
+            }
+        }
+
         danhSachKhoaHoc.clear();
         danhSachKhoaHoc.addAll(validated);
+    }
+
+    private void themVaoDanhSachTai(List<KhoaHoc> validated, KhoaHoc kh) {
+        if (timTrongList(validated, kh.getMaKhoaHoc()) != null) {
+            throw new IllegalArgumentException("Dữ liệu file chứa mã khóa học trùng lặp: " + kh.getMaKhoaHoc());
+        }
+        validated.add(kh);
     }
 
     @Override
